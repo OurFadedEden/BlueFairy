@@ -734,7 +734,32 @@ body,body .controls,body .controls .tabs{background:#090f19!important}
 #pngAgain{text-decoration:none;white-space:nowrap}
 @media(max-height:500px) and (max-width:850px){body .app>.stage #canvas{width:min(100%,calc(30dvh * var(--ratio-number,1.3333)))!important}}
 #canvas #hudTextLayer{inset:0!important;transform:none!important;padding:0!important}#hudTextLayer>svg{display:block;width:100%;height:100%;pointer-events:none}
-</style><link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&amp;family=Gowun+Dodum&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Nanum+Gothic:wght@400;700&amp;family=Nanum+Myeongjo:wght@400;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@400;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/></head><body><main class="app"><aside class="controls"><div class="brand">BLUE FAIRY / HUD EDITOR</div><h1>INSTANCE · 게임</h1><div class="sub">서로의 빛을 기록하는 MMORPG 아카이브</div><div class="group" data-section="text"><h2>01 / 기록 정보</h2><label class="field">판형</label><select id="mode"><option value="quest">QUEST LOG · 퀘스트 진행 기록 · 목표와 달성 게이지</option><option value="bond">BOND ARCHIVE · 인연 기록 · 중앙 정렬과 공명 장식</option><option value="item">ITEM LORE · 아이템 도감 · 획득 정보와 설명 카드</option><option value="system">SYSTEM MESSAGE · 시스템 알림 · 업적/해금 팝업</option></select><p class="note" id="modeHelp">퀘스트 기록: 진행 상태, 퀘스트 목표, 게이지를 중심으로 표시해요.</p><label class="field">제목</label><input id="titleInput" value="서로의 빛이 되는 방법"/><label class="field">부제</label><input id="subtitleInput" value="빛이 닿은 곳에서, 우리는 다시 만났다."/><div class="row2"><div><label class="field">등급 / 유형</label><input id="rank" value="HIDDEN QUEST"/></div><div><label class="field">진행 상태</label><input id="status" value="COMPLETED"/></div></div><div class="row2"><label class="field">하단 왼쪽 문구 · 자유 입력</label><input id="footerText" placeholder="원하는 문구를 자유롭게 입력하세요" value="석영 × 함초롱바탕"/></div><label class="field">하단 정보</label><input id="meta" value="ARCHIVE NO. 001 · 2026.10.31"/><div class="fine-controls"><h3>판형별 안내 문구</h3><p class="note">판형을 바꾸면 해당 판형에 저장된 안내 문구가 표시돼요. 각각 자유롭게 수정할 수 있어요.</p>
+</style><link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&amp;family=Gowun+Dodum&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Nanum+Gothic:wght@400;700&amp;family=Nanum+Myeongjo:wght@400;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@400;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/><style id="textColorStyle">
+/* 글자색 · 글자 효과 (추가) */
+.col-pick{display:flex;gap:6px;align-items:center}
+.col-pick input[type=color]{flex:1;min-width:0}
+.col-pick .eyedrop{flex:none;padding:6px 10px;line-height:1;font-size:14px}
+.col-pick input[type=color]:disabled{opacity:.35}
+#contrastInfo{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+#contrastInfo .ct{font:500 11px/1 monospace;padding:6px 8px;border-radius:5px;border:1px solid #ffffff2e;background:#ffffff10;color:#dbe7ee}
+#contrastInfo .ct.good{border-color:#7fd4a2}
+#contrastInfo .ct.ok{border-color:#d8c77a}
+#contrastInfo .ct.low{border-color:#e58a8a;color:#ffd7d7}
+#textColorPanel .col-sub{margin:14px 0 0;padding-top:12px;border-top:1px dashed #ffffff22}
+
+#canvas .frame .bodytext strong{color:var(--col-strong,var(--theme-title,#FFFAED))!important}
+#canvas .frame .systemline{color:var(--col-system,var(--theme-muted,#d5cbb8))!important}
+#canvas .frame .bodytext .chat-entry .chat-message{color:var(--col-chat,var(--theme-body,#f2ecdf))!important}
+#canvas .frame .bodytext .dialogue{color:var(--dialogue-color,var(--theme-body,#f2ecdf))!important}
+#canvas .frame .bodytext mark.yr-hl{color:var(--col-mark,inherit)!important}
+#canvas #stampView{color:var(--stamp-color,#a7eff8)}
+#canvas .frame{text-shadow:var(--text-fx,none)}
+#canvas .frame .title{font-weight:var(--title-weight,500)!important;letter-spacing:var(--title-space,-.025em)!important}
+#canvas .frame .bodytext{word-break:var(--body-break,keep-all)}
+#canvas .frame .bodytext :is(p,.chat-entry,.chat-message,.systemline,.dialogue){font-weight:var(--body-weight,400)!important}
+#canvas .frame .bodytext p{text-indent:var(--body-indent,0)}
+#canvas .frame .bodytext :is(.systemline,.dialogue,.chat-entry){text-indent:0}
+</style></head><body><main class="app"><aside class="controls"><div class="brand">BLUE FAIRY / HUD EDITOR</div><h1>INSTANCE · 게임</h1><div class="sub">서로의 빛을 기록하는 MMORPG 아카이브</div><div class="group" data-section="text"><h2>01 / 기록 정보</h2><label class="field">판형</label><select id="mode"><option value="quest">QUEST LOG · 퀘스트 진행 기록 · 목표와 달성 게이지</option><option value="bond">BOND ARCHIVE · 인연 기록 · 중앙 정렬과 공명 장식</option><option value="item">ITEM LORE · 아이템 도감 · 획득 정보와 설명 카드</option><option value="system">SYSTEM MESSAGE · 시스템 알림 · 업적/해금 팝업</option></select><p class="note" id="modeHelp">퀘스트 기록: 진행 상태, 퀘스트 목표, 게이지를 중심으로 표시해요.</p><label class="field">제목</label><input id="titleInput" value="서로의 빛이 되는 방법"/><label class="field">부제</label><input id="subtitleInput" value="빛이 닿은 곳에서, 우리는 다시 만났다."/><div class="row2"><div><label class="field">등급 / 유형</label><input id="rank" value="HIDDEN QUEST"/></div><div><label class="field">진행 상태</label><input id="status" value="COMPLETED"/></div></div><div class="row2"><label class="field">하단 왼쪽 문구 · 자유 입력</label><input id="footerText" placeholder="원하는 문구를 자유롭게 입력하세요" value="석영 × 함초롱바탕"/></div><label class="field">하단 정보</label><input id="meta" value="ARCHIVE NO. 001 · 2026.10.31"/><div class="fine-controls"><h3>판형별 안내 문구</h3><p class="note">판형을 바꾸면 해당 판형에 저장된 안내 문구가 표시돼요. 각각 자유롭게 수정할 수 있어요.</p>
 <div class="row2"><div><label class="field">퀘스트 안내</label><input id="labelQuest" value="QUEST UPDATED"/></div><div><label class="field">인연 기록 안내</label><input id="labelBond" value="SOUL LINK"/></div><div><label class="field">아이템 안내</label><input id="labelItem" value="ITEM ACQUIRED"/></div><div><label class="field">시스템 안내</label><input id="labelSystem" value="SYSTEM NOTIFICATION"/></div></div>
 <label class="field">상단 아카이브 문구</label><input id="topText" value="BLUE FAIRY / LASPERA"/>
 <label class="field">상태 앞 표시</label><input id="statusSymbol" placeholder="예: ●, ◇, ✦ 또는 빈칸" value="●"/></div></div><div class="group" data-section="text"><h2>02 / 본문</h2><div class="note">빈 줄로 문단 구분 · **굵게** · *기울임* · ==형광펜== · &gt; 대사 · ! 시스템 메시지</div><label class="field">발췌 내용</label><div class="buttons mdtools"><button class="btn" data-wrap="**">굵게</button><button class="btn" data-wrap="*">기울임</button><button class="btn" data-wrap="__">밑줄</button><button class="btn" data-wrap="==">형광펜</button><button class="btn" data-wrap="++">보조 형광펜</button><button class="btn" data-prefix="&gt; ">대사</button><button class="btn" data-prefix="! ">시스템</button></div><textarea id="bodyInput">접속한 세계의 하늘에는 이름 모를 별들이 떠 있었다. 수많은 플레이어가 스쳐 가는 거리에서, 이상하게도 단 한 사람만이 선명하게 보였다.
@@ -746,9 +771,9 @@ body,body .controls,body .controls .tabs{background:#090f19!important}
 ==서로의 빛이 되어 주는 것.==
 
 ! [SYSTEM] 새로운 인연의 기록이 해금되었습니다.</textarea><div class="excerpt-tools"><div class="buttons"><button class="btn" id="clipSelect">선택 구간 발췌</button><button class="btn" id="clipClear">전체 보기</button></div><p class="note" id="clipInfo" aria-live="polite"></p><div class="buttons"><button class="btn" data-edge="0" data-step="-1">앞 문장 추가</button><button class="btn" data-edge="0" data-step="1">앞 문장 제외</button><button class="btn" data-edge="1" data-step="1">뒤 문장 추가</button><button class="btn" data-edge="1" data-step="-1">뒤 문장 제외</button></div></div><details class="excerpt-tools"><summary>장면 전환선</summary><label class="field" for="sceneText">장면 이름</label><input id="sceneText" list="sceneOptions" value="현실 · 송파 오피스텔"><datalist id="sceneOptions"><option value="현실 · 송파 오피스텔"><option value="접속 · 세레온 대성당"></datalist><button class="btn" id="insertScene">커서 위치에 삽입</button></details>
-<details class="excerpt-tools"><summary>화자별 대사 스타일 · 강조색</summary><label class="checks"><input type="checkbox" id="speakerOn"> 화자별 색 사용</label><label class="field" for="aliasesA">화자 A 이름 · 쉼표로 구분</label><div class="row2"><input id="aliasesA" value="류빛가람, 석영"><input aria-label="화자 A 색" type="color" id="speakerA" value="#EAC890"></div><label class="field" for="aliasesB">화자 B 이름 · 쉼표로 구분</label><div class="row2"><input id="aliasesB" value="류함초롱, 함초롱바탕"><input aria-label="화자 B 색" type="color" id="speakerB" value="#A5D4FA"></div><label class="field" for="secondColor">보조 형광펜 · ++강조++</label><input type="color" id="secondColor" value="#A5D4FA"></details><div class="excerpt-tools"><label class="checks"><input type="checkbox" id="autoPages"> 긴 로그 자동 페이지 분할</label><p class="note">이전 장·다음 장으로 넘겨 보세요. PNG 저장은 현재 장에 적용돼요.</p><label class="field" for="minPageFont">분할 시 최소 본문 크기 (px)</label><input id="minPageFont" type="number" min="6" max="34" value="12"></div></div><div class="group" data-section="design"><h2>03 / 디자인</h2><div class="theme-picker"><label class="field" for="colorTheme">색상 프리셋</label><select id="colorTheme"><option value="yeongrong">영롱 · 아이보리 / 차콜</option><option value="salbyeol">살별 · 코랄 레드 / 라임</option><option value="unseong">운성 · 딥 블루 / 라임</option><option value="unreadable">열람불가 · 라벤더 그레이 / 실버</option><option value="custom">직접 설정 · 사용자 색상</option></select><div class="theme-swatches" id="themeSwatches"><i></i><i></i><span id="themeDescription">기존 따뜻한 골드 HUD</span></div><p class="note">색상만 변경해요. 본문, 사진, 장식 배치, 저장 설정은 유지됩니다. 개별 색을 수정하면 '직접 설정'으로 전환돼요.</p></div><div class="row2"><div><label class="field">포인트 색상</label><input id="accent" type="color" value="#BFAE8A"/></div><div><label class="field">형광펜 색상</label><input id="highlight" type="color" value="#D8C99E"/></div></div><label class="field">글꼴</label><select id="font"><option value="system-ui, sans-serif">고딕 · 시스템 기본</option><option value="'Pretendard','Noto Sans KR',sans-serif">고딕 · Pretendard</option><option value="'Noto Sans KR',sans-serif">고딕 · Noto Sans KR</option><option value="'Nanum Gothic',sans-serif">고딕 · 나눔고딕</option><option value="'Gowun Dodum',sans-serif">고딕 · 고운돋움</option><option value="'Noto Serif KR',serif">명조 · Noto Serif KR</option><option value="'Nanum Myeongjo',serif">명조 · 나눔명조</option><option value="'Gowun Batang',serif">명조 · 고운바탕</option><option value="Georgia,serif">영문 세리프 · Georgia</option><option value="'IBM Plex Mono',monospace">게임 HUD · IBM Plex Mono</option><option value="'Space Mono',monospace">게임 HUD · Space Mono</option><option value="monospace">게임 HUD · 시스템 모노</option></select><label class="field">본문 크기 <span id="sizeValue">10px</span></label><input id="size" max="24" min="6" step="0.5" type="range" value="10"/><label class="field" for="line">전체 행간 <span id="lineValue">1.65</span></label><input id="line" max="2.5" min="1.2" step="0.05" type="range" value="1.65"/><label class="field" for="paragraphGap">문단 간격 <output id="paragraphGapOut">.62</output>em</label><input type="range" id="paragraphGap" min="0" max="2" step=".01" value=".62"/><label class="field">배경 이미지 업로드</label><input accept="image/*" id="bgUpload" type="file"/><label class="field">배경 이미지 불투명도 <span id="opacityValue">32%</span></label><input id="opacity" max="100" min="0" type="range" value="32"/><label class="field" for="ratio">판형 비율</label><select id="ratio"><optgroup label="가로"><option value="4/3">4:3</option><option value="5/4">5:4</option><option value="3/2">3:2</option><option value="16/10">16:10</option><option value="16/9">16:9</option><option value="2/1">2:1</option><option value="21/9">21:9</option></optgroup><optgroup label="정사각형"><option value="1/1">1:1</option></optgroup><optgroup label="세로"><option value="4/5">4:5</option><option value="3/4">3:4</option><option value="2/3">2:3</option><option value="10/16">10:16</option><option value="9/16">9:16</option><option value="1/2">1:2</option></optgroup><option value="custom">직접 입력</option></select>
+<details class="excerpt-tools"><summary>화자별 대사 스타일 · 강조색</summary><label class="checks"><input type="checkbox" id="speakerOn"> 화자별 색 사용</label><label class="field" for="aliasesA">화자 A 이름 · 쉼표로 구분</label><div class="row2"><input id="aliasesA" value="류빛가람, 석영"><input aria-label="화자 A 색" type="color" id="speakerA" value="#EAC890"></div><label class="field" for="aliasesB">화자 B 이름 · 쉼표로 구분</label><div class="row2"><input id="aliasesB" value="류함초롱, 함초롱바탕"><input aria-label="화자 B 색" type="color" id="speakerB" value="#A5D4FA"></div><label class="field" for="secondColor">보조 형광펜 · ++강조++</label><input type="color" id="secondColor" value="#A5D4FA"></details><div class="excerpt-tools"><label class="checks"><input type="checkbox" id="autoPages"> 긴 로그 자동 페이지 분할</label><p class="note">이전 장·다음 장으로 넘겨 보세요. PNG 저장은 현재 장에 적용돼요.</p><label class="field" for="minPageFont">분할 시 최소 본문 크기 (px)</label><input id="minPageFont" type="number" min="6" max="34" value="12"></div></div><div class="group" data-section="design"><h2>03 / 디자인</h2><div class="theme-picker"><label class="field" for="colorTheme">색상 프리셋</label><select id="colorTheme"><option value="yeongrong">영롱 · 아이보리 / 차콜</option><option value="salbyeol">살별 · 코랄 레드 / 라임</option><option value="unseong">운성 · 딥 블루 / 라임</option><option value="unreadable">열람불가 · 라벤더 그레이 / 실버</option><option value="custom">직접 설정 · 사용자 색상</option></select><div class="theme-swatches" id="themeSwatches"><i></i><i></i><span id="themeDescription">기존 따뜻한 골드 HUD</span></div><p class="note">색상만 변경해요. 본문, 사진, 장식 배치, 저장 설정은 유지됩니다. 개별 색을 수정하면 '직접 설정'으로 전환돼요.</p></div><div class="fine-controls" id="textColorPanel"><h3>글자색 직접 설정</h3><p class="note">프리셋을 고른 뒤에도 글자색만 따로 바꿀 수 있어요. 프리셋을 다시 고르면 그 프리셋의 글자색으로 돌아가요. ⌖ 버튼은 화면 어디서든 색을 찍어 가져와요 (지원 브라우저).</p><div class="row2"><div><label class="field" for="colTitle">제목</label><div class="col-pick"><input type="color" id="colTitle" value="#FFFAED"></div></div><div><label class="field" for="colBody">본문</label><div class="col-pick"><input type="color" id="colBody" value="#FFFAED"></div></div><div><label class="field" for="colStrong">**굵은** 글씨</label><div class="col-pick"><input type="color" id="colStrong" value="#FFFAED"></div></div><div><label class="field" for="colMuted">부제 · 게이지 · 하단 정보</label><div class="col-pick"><input type="color" id="colMuted" value="#C8C5BE"></div></div><div><label class="field" for="colLabel">상단 문구 · 판형 안내</label><div class="col-pick"><input type="color" id="colLabel" value="#E8E4D9"></div></div><div><label class="field" for="colSystem">시스템 메시지 (! 줄)</label><div class="col-pick"><input type="color" id="colSystem" value="#C8C5BE"></div></div><div><label class="field" for="colChat">채팅 대사 (이름｜대사)</label><div class="col-pick"><input type="color" id="colChat" value="#FFFAED"></div></div><div><label class="field" for="chatNameColor">채팅 이름</label><div class="col-pick"><input type="color" id="chatNameColor" value="#DCC28F"></div></div><div><label class="field" for="dialogueColor">‘&gt;’ 대사 줄</label><div class="col-pick"><input type="color" id="dialogueColor" value="#FFFAED"></div></div><div><label class="field" for="stampColor">스탬프</label><div class="col-pick"><input type="color" id="stampColor" value="#A7EFF8"></div></div></div><div class="col-sub"><label class="checks"><input type="checkbox" id="colMarkOn"> 형광펜 안 글자색 따로 지정</label><div class="col-pick" style="margin-top:6px"><input type="color" id="colMark" value="#FFFFFF" disabled></div></div><div class="col-sub"><div class="row2"><div><label class="field" for="colAll">한 번에 맞추기</label><div class="col-pick"><input type="color" id="colAll" value="#FFFAED"></div></div><div style="align-self:end"><button type="button" class="btn" id="colApplyAll">모든 글자에 적용</button></div></div><div class="buttons" style="margin-top:10px"><button type="button" class="btn" id="colResetTheme">프리셋 글자색으로 되돌리기</button></div><p class="note" id="colFeedback" role="status"></p></div><div class="col-sub"><label class="field">글자 대비 · 프레임 배경 기준</label><div id="contrastInfo" role="status" aria-live="polite"></div><p class="note">숫자가 클수록 잘 읽혀요. 4.5 이상이면 편하게 읽히고 3 아래면 흐릿해요. 배경 사진을 깔았다면 실제와 조금 다를 수 있어요.</p></div></div><div class="row2"><div><label class="field">포인트 색상</label><input id="accent" type="color" value="#BFAE8A"/></div><div><label class="field">형광펜 색상</label><input id="highlight" type="color" value="#D8C99E"/></div></div><label class="field">글꼴</label><select id="font"><option value="system-ui, sans-serif">고딕 · 시스템 기본</option><option value="'Pretendard','Noto Sans KR',sans-serif">고딕 · Pretendard</option><option value="'Noto Sans KR',sans-serif">고딕 · Noto Sans KR</option><option value="'Nanum Gothic',sans-serif">고딕 · 나눔고딕</option><option value="'Gowun Dodum',sans-serif">고딕 · 고운돋움</option><option value="'Noto Serif KR',serif">명조 · Noto Serif KR</option><option value="'Nanum Myeongjo',serif">명조 · 나눔명조</option><option value="'Gowun Batang',serif">명조 · 고운바탕</option><option value="Georgia,serif">영문 세리프 · Georgia</option><option value="'IBM Plex Mono',monospace">게임 HUD · IBM Plex Mono</option><option value="'Space Mono',monospace">게임 HUD · Space Mono</option><option value="monospace">게임 HUD · 시스템 모노</option></select><label class="field">본문 크기 <span id="sizeValue">10px</span></label><input id="size" max="24" min="6" step="0.5" type="range" value="10"/><label class="field" for="line">전체 행간 <span id="lineValue">1.65</span></label><input id="line" max="2.5" min="1.2" step="0.05" type="range" value="1.65"/><label class="field" for="paragraphGap">문단 간격 <output id="paragraphGapOut">.62</output>em</label><input type="range" id="paragraphGap" min="0" max="2" step=".01" value=".62"/><label class="field">배경 이미지 업로드</label><input accept="image/*" id="bgUpload" type="file"/><label class="field">배경 이미지 불투명도 <span id="opacityValue">32%</span></label><input id="opacity" max="100" min="0" type="range" value="32"/><label class="field" for="ratio">판형 비율</label><select id="ratio"><optgroup label="가로"><option value="4/3">4:3</option><option value="5/4">5:4</option><option value="3/2">3:2</option><option value="16/10">16:10</option><option value="16/9">16:9</option><option value="2/1">2:1</option><option value="21/9">21:9</option></optgroup><optgroup label="정사각형"><option value="1/1">1:1</option></optgroup><optgroup label="세로"><option value="4/5">4:5</option><option value="3/4">3:4</option><option value="2/3">2:3</option><option value="10/16">10:16</option><option value="9/16">9:16</option><option value="1/2">1:2</option></optgroup><option value="custom">직접 입력</option></select>
 <div id="ratioEditor" hidden><div class="row2"><div><label for="ratioWidth" class="field">가로</label><input id="ratioWidth" type="number" inputmode="decimal" min="0" step="any" value="4"></div><div><label for="ratioHeight" class="field">세로</label><input id="ratioHeight" type="number" inputmode="decimal" min="0" step="any" value="3"></div></div>
-<button type="button" class="btn" id="ratioApply">비율 적용</button><span class="note" role="status" id="ratioFeedback"></span></div><input type="hidden" id="customRatio" value="4/3"><div class="checks" style="margin-top:14px"><label><input checked="" id="showBar" type="checkbox"/> 유대 게이지</label><label><input checked="" id="showStatus" type="checkbox"/> 상태 표시</label><label><input checked="" id="showFooter" type="checkbox"/> 하단 메타</label></div><div class="fine-controls"><h3>배경 색상 · 밝기</h3><div class="row2"><div><label class="field">이미지 배경색</label><input id="bgColor" type="color" value="#1B1915"/></div><div><label class="field">프레임 내부 색상</label><input id="panelColor" type="color" value="#201E19"/></div><div><label class="field">프레임 내부 불투명도 <output id="panelAlphaOut">94</output>%</label><input id="panelAlpha" max="100" min="0" type="range" value="94"/></div><div><label class="field">가장자리 어둡기 <output id="vignetteOut">50</output>%</label><input id="vignette" max="100" min="0" type="range" value="50"/></div></div></div></div><label class="field">배경 이미지 블러 <output id="bgBlurOut">0</output>px</label><input id="bgBlur" max="24" min="0" step="1" type="range" value="0"/><div class="group" data-section="export"><h2>04 / 저장 및 내보내기</h2><div class="buttons"><button class="btn" id="save">설정 JSON 저장</button><button class="btn" id="load">설정 불러오기</button><input accept="application/json" hidden="" id="loadFile" type="file"/></div><p class="note">PNG 저장은 온라인 html2canvas 라이브러리를 사용합니다. 최초 저장 시 인터넷 연결이 필요할 수 있습니다.</p></div><div class="group" data-section="design"><h2>세부 글자 설정</h2><div class="row2"><div><label class="field">제목 글꼴</label><select id="titleFont"><option value="inherit">본문 글꼴 따라가기</option><option value="system-ui, sans-serif">고딕 · 시스템 기본</option><option value="'Pretendard','Noto Sans KR',sans-serif">고딕 · Pretendard</option><option value="'Noto Sans KR',sans-serif">고딕 · Noto Sans KR</option><option value="'Nanum Gothic',sans-serif">고딕 · 나눔고딕</option><option value="'Gowun Dodum',sans-serif">고딕 · 고운돋움</option><option value="'Noto Serif KR',serif">명조 · Noto Serif KR</option><option value="'Nanum Myeongjo',serif">명조 · 나눔명조</option><option value="'Gowun Batang',serif">명조 · 고운바탕</option><option value="Georgia,serif">영문 세리프 · Georgia</option><option value="'IBM Plex Mono',monospace">게임 HUD · IBM Plex Mono</option><option value="'Space Mono',monospace">게임 HUD · Space Mono</option><option value="monospace">게임 HUD · 시스템 모노</option></select></div><div><label class="field">제목 크기</label><input id="titleSize" max="38" min="10" type="range" value="20"/></div><div><label class="field">본문 정렬</label><select id="bodyAlign"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option><option value="justify">양쪽</option></select></div><div><label class="field">본문 세로 위치</label><select id="bodyPosition"><option selected="" value="center">가운데</option><option value="flex-start">위</option><option value="flex-end">아래</option></select></div><div><label class="field">자간</label><input id="letterSpace" max="3" min="-1" step=".2" type="range" value="0"/></div><div><label class="field">본문 여백</label><input id="innerPad" max="14" min="2" type="range" value="7"/></div><div><label class="field">대사 색</label><input id="dialogueColor" type="color" value="#F3E7CC"/><label class="field">게임 채팅 표시 방식</label><select id="chatStyle"><option value="bubble">반투명 채팅 패널</option><option value="line">얇은 채팅 로그</option><option value="minimal">이름만 강조</option></select><label class="field">채팅 이름 색상</label><input id="chatNameColor" type="color" value="#DCC28F"/><p class="note">‘류빛가람｜대사’ 또는 ‘류빛가람 | 대사’처럼 입력하면 게임 채팅으로 표시해요. 보이지 않는 공백 문자가 섞여 있어도 인식합니다.</p></div><div><label class="field">형광펜 진하기</label><input id="hlOpacity" max="100" min="5" type="range" value="40"/></div></div><label class="field">형광펜 스타일</label><select id="hlStyle"><option value="full">전체 칠</option><option value="marker">마커</option><option value="under">밑줄</option><option value="outline">테두리</option></select><label class="checks"><input checked="" id="autoFit" type="checkbox"/> 자동 글자 맞춤 (최소 7px)</label><div class="fine-controls"><h3>모든 글씨 크기</h3><p class="note">기준은 가로 900px 이미지예요. 비율을 바꾸거나 작은 화면에서도 글씨와 장식이 함께 비례해요.</p>
+<button type="button" class="btn" id="ratioApply">비율 적용</button><span class="note" role="status" id="ratioFeedback"></span></div><input type="hidden" id="customRatio" value="4/3"><div class="checks" style="margin-top:14px"><label><input checked="" id="showBar" type="checkbox"/> 유대 게이지</label><label><input checked="" id="showStatus" type="checkbox"/> 상태 표시</label><label><input checked="" id="showFooter" type="checkbox"/> 하단 메타</label></div><div class="fine-controls"><h3>배경 색상 · 밝기</h3><div class="row2"><div><label class="field">이미지 배경색</label><input id="bgColor" type="color" value="#1B1915"/></div><div><label class="field">프레임 내부 색상</label><input id="panelColor" type="color" value="#201E19"/></div><div><label class="field">프레임 내부 불투명도 <output id="panelAlphaOut">94</output>%</label><input id="panelAlpha" max="100" min="0" type="range" value="94"/></div><div><label class="field">가장자리 어둡기 <output id="vignetteOut">50</output>%</label><input id="vignette" max="100" min="0" type="range" value="50"/></div></div></div></div><label class="field">배경 이미지 블러 <output id="bgBlurOut">0</output>px</label><input id="bgBlur" max="24" min="0" step="1" type="range" value="0"/><div class="group" data-section="export"><h2>04 / 저장 및 내보내기</h2><div class="buttons"><button class="btn" id="save">설정 JSON 저장</button><button class="btn" id="load">설정 불러오기</button><input accept="application/json" hidden="" id="loadFile" type="file"/></div><p class="note">PNG 저장은 온라인 html2canvas 라이브러리를 사용합니다. 최초 저장 시 인터넷 연결이 필요할 수 있습니다.</p></div><div class="group" data-section="design"><h2>세부 글자 설정</h2><div class="fine-controls" id="textFxPanel"><h3>글자 효과 · 서체 옵션</h3><div class="row2"><div><label class="field" for="fxMode">글자 효과</label><select id="fxMode"><option value="none">없음</option><option value="shadow">그림자</option><option value="glow">빛번짐 (글로우)</option><option value="outline">외곽선</option></select></div><div><label class="field" for="fxColor">효과 색상</label><div class="col-pick"><input type="color" id="fxColor" value="#000000"></div></div><div><label class="field" for="fxSize">효과 크기 <output id="fxSizeOut">2</output>px</label><input id="fxSize" type="range" min="0" max="12" step=".5" value="2"></div><div><label class="field" for="bodyWeight">본문 굵기</label><select id="bodyWeight"><option value="400" selected>보통 (기본)</option><option value="500">중간</option><option value="600">약간 굵게</option><option value="700">굵게</option></select></div><div><label class="field" for="titleWeight">제목 굵기</label><select id="titleWeight"><option value="400">보통</option><option value="500" selected>기본</option><option value="600">중간</option><option value="700">굵게</option><option value="800">아주 굵게</option></select></div><div><label class="field" for="titleSpace">제목 자간 <output id="titleSpaceOut">-0.025</output>em</label><input id="titleSpace" type="range" min="-0.06" max="0.4" step=".005" value="-0.025"></div><div><label class="field" for="bodyIndent">문단 첫 줄 들여쓰기 <output id="bodyIndentOut">0</output>em</label><input id="bodyIndent" type="range" min="0" max="3" step=".1" value="0"></div><div><label class="field" for="bodyBreak">본문 줄바꿈</label><select id="bodyBreak"><option value="keep-all" selected>단어 단위 (기본)</option><option value="break-all">글자 단위 · 빽빽하게</option></select></div></div><p class="note">글자 효과는 제목·본문·보조 글씨에 모두 적용되고 PNG에도 그대로 저장돼요. 배경 사진 위에서 글씨가 묻힐 때 외곽선이나 그림자를 써 보세요.</p></div><div class="row2"><div><label class="field">제목 글꼴</label><select id="titleFont"><option value="inherit">본문 글꼴 따라가기</option><option value="system-ui, sans-serif">고딕 · 시스템 기본</option><option value="'Pretendard','Noto Sans KR',sans-serif">고딕 · Pretendard</option><option value="'Noto Sans KR',sans-serif">고딕 · Noto Sans KR</option><option value="'Nanum Gothic',sans-serif">고딕 · 나눔고딕</option><option value="'Gowun Dodum',sans-serif">고딕 · 고운돋움</option><option value="'Noto Serif KR',serif">명조 · Noto Serif KR</option><option value="'Nanum Myeongjo',serif">명조 · 나눔명조</option><option value="'Gowun Batang',serif">명조 · 고운바탕</option><option value="Georgia,serif">영문 세리프 · Georgia</option><option value="'IBM Plex Mono',monospace">게임 HUD · IBM Plex Mono</option><option value="'Space Mono',monospace">게임 HUD · Space Mono</option><option value="monospace">게임 HUD · 시스템 모노</option></select></div><div><label class="field">제목 크기</label><input id="titleSize" max="38" min="10" type="range" value="20"/></div><div><label class="field">본문 정렬</label><select id="bodyAlign"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option><option value="justify">양쪽</option></select></div><div><label class="field">본문 세로 위치</label><select id="bodyPosition"><option selected="" value="center">가운데</option><option value="flex-start">위</option><option value="flex-end">아래</option></select></div><div><label class="field">자간</label><input id="letterSpace" max="3" min="-1" step=".2" type="range" value="0"/></div><div><label class="field">본문 여백</label><input id="innerPad" max="14" min="2" type="range" value="7"/></div><div><label class="field">게임 채팅 표시 방식</label><select id="chatStyle"><option value="bubble">반투명 채팅 패널</option><option value="line">얇은 채팅 로그</option><option value="minimal">이름만 강조</option></select><p class="note">‘류빛가람｜대사’ 또는 ‘류빛가람 | 대사’처럼 입력하면 게임 채팅으로 표시해요. 보이지 않는 공백 문자가 섞여 있어도 인식합니다.</p></div><div><label class="field">형광펜 진하기</label><input id="hlOpacity" max="100" min="5" type="range" value="40"/></div></div><label class="field">형광펜 스타일</label><select id="hlStyle"><option value="full">전체 칠</option><option value="marker">마커</option><option value="under">밑줄</option><option value="outline">테두리</option></select><label class="checks"><input checked="" id="autoFit" type="checkbox"/> 자동 글자 맞춤 (최소 7px)</label><div class="fine-controls"><h3>모든 글씨 크기</h3><p class="note">기준은 가로 900px 이미지예요. 비율을 바꾸거나 작은 화면에서도 글씨와 장식이 함께 비례해요.</p>
 <div class="row2">
 <div><label class="field">상단 아카이브 <output id="topSizeOut">9</output>px</label><input id="topSize" max="24" min="5" step=".5" type="range" value="9"/></div>
 <div><label class="field">상태 표시 <output id="statusSizeOut">9</output>px</label><input id="statusSize" max="24" min="5" step=".5" type="range" value="9"/></div>
@@ -784,7 +809,7 @@ body,body .controls,body .controls .tabs{background:#090f19!important}
 <label><input checked="" id="hudBOn" type="checkbox"/> 우측 상단 · 파티</label><input id="hudBText" placeholder="표시할 문구" value="PARTY · ONLINE"/>
 <label><input id="hudCOn" type="checkbox"/> 좌측 하단 · 좌표</label><input id="hudCText" placeholder="표시할 문구" value="WAYPOINT / 035"/>
 <label><input id="hudDOn" type="checkbox"/> 우측 하단 · 시스템</label><input id="hudDText" placeholder="표시할 문구" value="BOND · LINKED"/>
-</div><div class="row2"><div><label class="field">HUD 글자 크기 <output id="hudFontSizeOut">9</output>px</label><input id="hudFontSize" max="16" min="6" step=".5" type="range" value="9"/></div><div><label class="field">HUD 글자색</label><input id="hudTextColor" type="color" value="#D6C29A"/></div></div><p class="note">문구는 프리셋과 브라우저 자동 저장에도 포함됩니다.</p></div><div class="row2"><div><label class="field">프레임</label><select id="frameStyle"><option value="solid">실선</option><option value="double">이중선</option><option value="dashed">점선</option><option value="none">없음</option></select></div><div><label class="field">배경 어둡기</label><input id="shade" max="85" min="0" type="range" value="0"/></div><div><label class="field">배경 이미지 크기 <output id="bgZoomOut">100%</output></label><input id="bgZoom" max="400" min="20" step="5" type="range" value="100"/><p class="note">20%~400%로 축소·확대할 수 있어요. 가로·세로 위치 조절과 함께 사용하세요.</p></div><div><label class="field">배경 가로 위치 <output id="bgXOut">50%</output></label><input id="bgX" max="100" min="0" type="range" value="50"/></div><div><label class="field">배경 세로 위치 <output id="bgYOut">50%</output></label><input id="bgY" max="100" min="0" type="range" value="50"/></div><div><label class="field">인연 게이지</label><input id="bondValue" max="100" min="0" type="range" value="100"/></div><div><label class="field">게이지 이름</label><input id="bondLabel" value="BOND SYNC"/></div></div><label class="field">스탬프</label><input id="stampText" placeholder="BOND UNLOCKED"/><label class="field">스티커 추가 (드래그 가능)</label><div class="buttons" id="stickerTools"><button class="btn" data-sticker="✦">✦</button><button class="btn" data-sticker="◇">◇</button><button class="btn" data-sticker="♡">♡</button><button class="btn" data-sticker="✧">✧</button><button class="btn" id="stickerRemove">선택 삭제</button><button class="btn" id="stickerClear">모두 삭제</button></div><label class="field">이미지 스티커</label><input accept="image/*" id="stickerUpload" type="file"/><div class="row2"><div><label class="field">스티커 크기</label><input id="stickerSize" max="150" min="12" type="range" value="44"/></div><div><label class="field">스티커 회전</label><input id="stickerRotate" max="180" min="-180" type="range" value="0"/></div></div><div class="fine-controls"><h3>프레임 · 세부 장식</h3><div class="row2">
+</div><div class="row2"><div><label class="field">HUD 글자 크기 <output id="hudFontSizeOut">9</output>px</label><input id="hudFontSize" max="16" min="6" step=".5" type="range" value="9"/></div><div><label class="field">HUD 글자색</label><input id="hudTextColor" type="color" value="#D6C29A"/></div></div><p class="note">문구는 프리셋과 브라우저 자동 저장에도 포함됩니다.</p></div><div class="row2"><div><label class="field">프레임</label><select id="frameStyle"><option value="solid">실선</option><option value="double">이중선</option><option value="dashed">점선</option><option value="none">없음</option></select></div><div><label class="field">배경 어둡기</label><input id="shade" max="85" min="0" type="range" value="0"/></div><div><label class="field">배경 이미지 크기 <output id="bgZoomOut">100%</output></label><input id="bgZoom" max="400" min="20" step="5" type="range" value="100"/><p class="note">20%~400%로 축소·확대할 수 있어요. 가로·세로 위치 조절과 함께 사용하세요.</p></div><div><label class="field">배경 가로 위치 <output id="bgXOut">50%</output></label><input id="bgX" max="100" min="0" type="range" value="50"/></div><div><label class="field">배경 세로 위치 <output id="bgYOut">50%</output></label><input id="bgY" max="100" min="0" type="range" value="50"/></div><div><label class="field">인연 게이지</label><input id="bondValue" max="100" min="0" type="range" value="100"/></div><div><label class="field">게이지 이름</label><input id="bondLabel" value="BOND SYNC"/></div></div><label class="field">스탬프</label><input id="stampText" placeholder="BOND UNLOCKED"/><label class="field">스티커 추가 (드래그 가능)</label><div class="buttons" id="stickerTools"><button class="btn" data-sticker="✦">✦</button><button class="btn" data-sticker="◇">◇</button><button class="btn" data-sticker="♡">♡</button><button class="btn" data-sticker="✧">✧</button><button class="btn" id="stickerRemove">선택 삭제</button><button class="btn" id="stickerClear">모두 삭제</button></div><label class="field">이미지 스티커</label><input accept="image/*" id="stickerUpload" type="file"/><div class="row2"><div><label class="field">스티커 크기</label><input id="stickerSize" max="150" min="12" type="range" value="44"/></div><div><label class="field">스티커 회전</label><input id="stickerRotate" max="180" min="-180" type="range" value="0"/></div><div><label class="field" for="stickerColor">선택한 스티커 색</label><div class="col-pick"><input type="color" id="stickerColor" value="#FFFAED"></div></div></div><p class="note">기호 스티커를 선택한 뒤 색을 바꾸면 그 스티커에만 적용돼요. 색을 지정하지 않은 스티커는 포인트 색을 따라가요.</p><div class="fine-controls"><h3>프레임 · 세부 장식</h3><div class="row2">
 <div><label class="field">프레임 두께 <output id="frameWidthOut">1</output>px</label><input id="frameWidth" max="5" min="0" step=".5" type="range" value="1"/></div>
 <div><label class="field">프레임 여백 <output id="frameInsetOut">4</output>%</label><input id="frameInset" max="10" min="1" step=".5" type="range" value="4"/></div>
 <div><label class="field">구분선 진하기 <output id="dividerOpacityOut">25</output>%</label><input id="dividerOpacity" max="100" min="0" step="5" type="range" value="25"/></div>
@@ -794,7 +819,10 @@ body,body .controls,body .controls .tabs{background:#090f19!important}
 </div></div><div class="fine-controls"><h3>추가 꾸밈 요소</h3><div class="row2" style="display:none"><div><label class="field">상단 모서리 표식</label><select id="cornerGlyph"><option selected="" value="none">없음</option><option value="diamonds">◇ 다이아몬드</option><option value="stars">✧ 작은 빛</option><option value="cross">+ 좌표 십자</option></select></div><div><label class="field">아래쪽 보조 문구</label><input id="decorCaption" placeholder="예: LIGHT LINK · ONLINE"/></div><div><label class="field">보조 문구 크기</label><input id="decorCaptionSize" max="20" min="5" type="range" value="8"/></div><div><label class="field">장식 선 굵기</label><input id="decorLineWidth" max="3" min="0.5" step="0.5" type="range" value="1"/></div></div></div></div><div class="group" data-section="export"><h2>브라우저 작업 저장</h2><p class="note">자동 저장과 별도로 현재 작업을 직접 저장하고 불러올 수 있어요. 이미지 스티커와 배경 이미지도 함께 보관합니다. 브라우저 저장 공간이 허용하는 범위에서 유지돼요.</p><div class="buttons"><button class="btn primary" id="browserSave" type="button">브라우저에 직접 저장</button><button class="btn" id="browserLoad" type="button">브라우저 저장 불러오기</button></div><p class="note" id="browserSaveInfo" role="status">아직 수동 저장 여부를 확인하지 않았어요.</p></div><div class="group" data-section="export"><h2>프리셋</h2><label class="field">프리셋 이름</label><input id="presetName" placeholder="예: GAME 인연"/><div class="row2" style="margin-top:10px"><div><label class="field">저장된 프리셋 선택</label><select id="presetSelect"><option value="">저장된 프리셋 없음</option></select></div><div><label class="field">저장 상태</label><div class="note" id="saveStatus" role="status">브라우저 자동 저장 준비</div></div></div><div class="buttons" style="margin-top:12px"><button class="btn primary" id="presetSave">새 프리셋 저장</button><button class="btn" id="presetOverwrite">선택 프리셋 덮어쓰기</button><button class="btn" id="presetLoad">선택 불러오기</button><button class="btn" id="presetDelete">선택 삭제</button></div><p class="note">입력 내용은 브라우저에 자동 저장됩니다. 큰 사진과 이미지 스티커도 IndexedDB에 원본 그대로 저장하며 위치·크기·회전도 유지합니다. 저장 공간이 부족하면 이미지를 다른 기호로 바꾸지 않고 오류를 표시합니다. 브라우저 데이터를 삭제하면 프리셋도 사라질 수 있으니 JSON 백업을 권장해요.</p></div></aside><section class="stage"><div class="stagebar"><strong>LIVE PREVIEW / GAME ARCHIVE</strong><span>ARCHIVE VIEW · REAL TIME</span></div><div class="canvas" id="canvas"><div class="ambient" id="ambient"></div><div class="shade"></div><div class="vignette"></div><article class="frame quest" id="frame"><div class="export-inner-grid" aria-hidden="true"></div><div class="topline"><span class="micro">BLUE FAIRY / LASPERA</span><span class="signal" id="statusView">● COMPLETED</span></div><header class="header"><div class="quest-label-row"><span class="mode-label" id="modeLabel"></span><div class="kicker" id="rankView">HIDDEN QUEST</div></div><div class="title" id="titleView"></div><div class="subtitle" id="subtitleView"></div><div class="barrow" id="barrow"><span>BOND SYNC</span><div class="bar"><div class="fill"></div></div><span>100%</span></div></header><div class="content"><div class="bodytext" id="bodyView"></div></div><div id="cardPage"></div><footer class="footer" id="footer"><span id="peopleView"></span><span id="metaView"></span></footer></article><div class="ornament"></div><div aria-hidden="true" class="pair-decorations" id="pairDecorations"></div><div id="stickerLayer"></div><div id="stampView"></div><div class="corner-glyph" id="cornerGlyphView"></div><div class="decor-caption" id="decorCaptionView"></div><div aria-hidden="true" class="hud-text-layer" id="hudTextLayer"></div></div><div class="preview-dock"><nav class="tabs"><button class="active" data-tab="text" type="button">문구</button><button class="" data-tab="design" type="button">디자인</button><button class="" data-tab="hud" type="button">게임 UI</button><button class="" data-tab="export" type="button">저장</button></nav><div class="preview-actions"><div class="buttons" id="pageTools" hidden><button class="btn" id="prevPage">이전 장</button><output id="pageNumber"></output><button class="btn" id="nextPage">다음 장</button></div><button class="btn" id="undoEdit" type="button" disabled>↶ 되돌리기</button><select id="exportScale" aria-label="PNG 저장 배율" title="PNG 저장 배율 · 긴 변 기준"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select><button class="btn primary" id="export">PNG 이미지 저장</button></div></div><div class="note">실시간 미리보기 · 글자가 넘치면 자동으로 줄어듭니다. <strong id="fitInfo" style="color:#a6ebf2">본문 10px</strong></div></section></main><dialog id="pngPreview" aria-labelledby="pngPreviewTitle"><div class="png-head"><strong id="pngPreviewTitle">저장 이미지 미리보기</strong><button type="button" id="closePng">닫기</button></div><img id="pngResult" alt="방금 생성한 발췌 카드 PNG"><div class="png-foot"><output id="pngDetails"></output><a id="pngAgain">PNG 다시 저장</a></div></dialog><script>
 const $=id=>document.getElementById(id);
 const ids=['mode','titleInput','subtitleInput','rank','status','footerText','meta','topText','statusSymbol','labelQuest','labelBond','labelItem','labelSystem','bodyInput','accent','highlight','font','size','line','opacity','ratio','showBar','showStatus','showFooter'];
-const extras=['exportScale','customRatio','speakerOn','aliasesA','aliasesB','speakerA','speakerB','secondColor','autoPages','minPageFont','paragraphGap','colorTheme','titleFont','titleSize','bodyAlign','bodyPosition','letterSpace','innerPad','dialogueColor','chatStyle','chatNameColor','hlOpacity','hlStyle','autoFit','frameStyle','shade','bgZoom','bgX','bgY','bondValue','bondLabel','stampText','stickerSize','stickerRotate','topSize','statusSize','modeSize','rankSize','subtitleSize','gaugeSize','footerSize','metaSize','uiScale','markerOffset','markerHeight','frameWidth','frameInset','dividerOpacity','decoOpacity','chatPad','chatBorder','bgColor','panelColor','panelAlpha','vignette','cornerGlyph','decorCaption','decorCaptionSize','decorLineWidth','exportMarkerY','exportMarkerX','exportMarkerH','exportMarkerPad','pairLight','pairThread','pairPetals','pairMoon','pairQuest','pairLink','pairGlyph','pairSpark','pairLines','pairStars','pairDecoColor','pairDecoScale','hudAOn','hudBOn','hudCOn','hudDOn','hudAText','hudBText','hudCText','hudDText','hudFontSize','hudTextColor','hudExtraScan','hudExtraSide','hudExtraRight','hudExtraBottom','hudSideText','hudPacketText','bgBlur','hudAssetOpacity'];
+const extras=['exportScale','customRatio','speakerOn','aliasesA','aliasesB','speakerA','speakerB','secondColor','autoPages','minPageFont','paragraphGap','colorTheme','titleFont','titleSize','bodyAlign','bodyPosition','letterSpace','innerPad','dialogueColor','chatStyle','chatNameColor','hlOpacity','hlStyle','autoFit','frameStyle','shade','bgZoom','bgX','bgY','bondValue','bondLabel','stampText','stickerSize','stickerRotate','topSize','statusSize','modeSize','rankSize','subtitleSize','gaugeSize','footerSize','metaSize','uiScale','markerOffset','markerHeight','frameWidth','frameInset','dividerOpacity','decoOpacity','chatPad','chatBorder','bgColor','panelColor','panelAlpha','vignette','cornerGlyph','decorCaption','decorCaptionSize','decorLineWidth','exportMarkerY','exportMarkerX','exportMarkerH','exportMarkerPad','pairLight','pairThread','pairPetals','pairMoon','pairQuest','pairLink','pairGlyph','pairSpark','pairLines','pairStars','pairDecoColor','pairDecoScale','hudAOn','hudBOn','hudCOn','hudDOn','hudAText','hudBText','hudCText','hudDText','hudFontSize','hudTextColor','hudExtraScan','hudExtraSide','hudExtraRight','hudExtraBottom','hudSideText','hudPacketText','bgBlur','hudAssetOpacity','colTitle','colBody','colStrong','colMuted','colLabel','colSystem','colChat','colMarkOn','colMark','stampColor','fxMode','fxColor','fxSize','titleWeight','titleSpace','bodyWeight','bodyIndent','bodyBreak'];
+const TEXT_COLOR_IDS=['colTitle','colBody','colStrong','colMuted','colLabel','colSystem','colChat'];
+const NEW_FEATURE_IDS=['colMarkOn','colMark','stampColor','fxMode','fxColor','fxSize','titleWeight','titleSpace','bodyWeight','bodyIndent','bodyBreak'];
+const NEW_DEFAULTS=Object.fromEntries([...TEXT_COLOR_IDS,...NEW_FEATURE_IDS].map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));
 let bgData='',stickers=[],selected=-1,renderTicket=0,fitStatus='ready';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','"':'&quot;',"'":'&#39;'}[c]));
 const hexA=(hex,a)=>{let n=parseInt(hex.slice(1),16);return 'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+a+')'};
@@ -1134,9 +1162,9 @@ function update(){
  const themeNow=COLOR_THEMES[$('colorTheme').value] || null;
  const themeAccent=$('accent').value;
  canvas.style.setProperty('--theme-outer-border',hexA(themeAccent,.53));
- canvas.style.setProperty('--theme-title',themeNow?.titleText || '#FFFAED');
- canvas.style.setProperty('--theme-body',themeNow?.bodyText || '#f2ecdf');
- canvas.style.setProperty('--theme-muted',themeNow?.mutedText || '#d5cbb8');
+ canvas.style.setProperty('--theme-title',$('colTitle').value);
+ canvas.style.setProperty('--theme-body',$('colBody').value);
+ canvas.style.setProperty('--theme-muted',$('colMuted').value);
  canvas.style.setProperty('--theme-grid',themeNow?.gridColor || '#c8b58f');
  canvas.style.setProperty('--theme-accent',$('accent').value);
  canvas.style.setProperty('--theme-secondary',COLOR_THEMES[$('colorTheme').value]?.secondary || $('highlight').value);
@@ -1145,7 +1173,21 @@ function update(){
  canvas.style.setProperty('--theme-divider',hexA($('accent').value,+$('dividerOpacity').value/100));
  canvas.style.setProperty('--theme-chat-border',hexA($('accent').value,+$('chatBorder').value/100));
  canvas.style.setProperty('--theme-bar-track',hexA($('accent').value,.24));
- canvas.style.setProperty('--theme-soft',COLOR_THEMES[$('colorTheme').value]?.hudTextColor || $('hudTextColor').value);
+ canvas.style.setProperty('--theme-soft',$('colLabel').value);
+ canvas.style.setProperty('--col-strong',$('colStrong').value);
+ canvas.style.setProperty('--col-system',$('colSystem').value);
+ canvas.style.setProperty('--col-chat',$('colChat').value);
+ if($('colMarkOn').checked)canvas.style.setProperty('--col-mark',$('colMark').value);else canvas.style.removeProperty('--col-mark');
+ $('colMark').disabled=!$('colMarkOn').checked;
+ canvas.style.setProperty('--stamp-color',$('stampColor').value);
+ canvas.style.setProperty('--text-fx',textFxValue(1));
+ canvas.style.setProperty('--title-weight',$('titleWeight').value);
+ canvas.style.setProperty('--title-space',$('titleSpace').value+'em');
+ canvas.style.setProperty('--body-weight',$('bodyWeight').value);
+ canvas.style.setProperty('--body-indent',$('bodyIndent').value+'em');
+ canvas.style.setProperty('--body-break',$('bodyBreak').value);
+ for(const id of ['fxSize','titleSpace','bodyIndent'])$(id+'Out').textContent=$(id).value;
+ paintContrast();
  frame.style.setProperty('--accent',$('accent').value);
  frame.style.borderColor=$('accent').value+'99';
  frame.style.setProperty('--title-font',$('titleFont').value);
@@ -1244,7 +1286,7 @@ function drawStickers(){
  stickers.forEach((st,i)=>{
  const el=st.img?document.createElement('img'):document.createElement('div');
  el.className='sticker'+(selected===i?' selected':'');
- if(st.img){el.src=st.img;el.style.width=st.size+'px'}else{el.textContent=st.text;el.style.fontSize=st.size+'px';el.style.color=$('accent').value}
+ if(st.img){el.src=st.img;el.style.width=st.size+'px'}else{el.textContent=st.text;el.style.fontSize=st.size+'px';el.style.color=st.color||$('accent').value}
  el.style.left=st.x+'%';el.style.top=st.y+'%';el.style.transform='translate(-50%,-50%) rotate('+st.rot+'deg)';
  el.onpointerdown=ev=>{
  ev.preventDefault();selected=i;drawStickers();
@@ -1258,6 +1300,7 @@ function drawStickers(){
 document.querySelectorAll('[data-sticker]').forEach(b=>b.onclick=()=>{stickers.push({text:b.dataset.sticker,x:50,y:50,size:+$('stickerSize').value,rot:0});selected=stickers.length-1;drawStickers();scheduleDraft()});
 $('stickerUpload').onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{stickers.push({img:reader.result,x:50,y:50,size:60,rot:0});selected=stickers.length-1;drawStickers();scheduleDraft()};reader.readAsDataURL(f)};
 $('stickerSize').oninput=()=>{if(stickers[selected])stickers[selected].size=+$('stickerSize').value;drawStickers();scheduleDraft()};
+$('stickerColor').oninput=()=>{const st=stickers[selected];if(st&&!st.img){st.color=$('stickerColor').value;drawStickers();scheduleDraft()}};
 $('stickerRotate').oninput=()=>{if(stickers[selected])stickers[selected].rot=+$('stickerRotate').value;drawStickers();scheduleDraft()};
 $('stickerRemove').onclick=()=>{if(selected>=0)stickers.splice(selected,1);selected=-1;drawStickers();scheduleDraft()};
 $('stickerClear').onclick=()=>{stickers=[];selected=-1;drawStickers();scheduleDraft()};
@@ -1383,6 +1426,13 @@ function restore(obj){
 
  for(const id of ['paragraphGap'])if(values[id]===undefined)$(id).value=$(id).defaultValue;
  allIds.forEach(id=>{if(values[id]===undefined)return;if($(id).type==='checkbox')$(id).checked=values[id];else $(id).value=values[id]});
+ for(const id of NEW_FEATURE_IDS)if(values[id]===undefined){const el=$(id);if(el.type==='checkbox')el.checked=NEW_DEFAULTS[id];else el.value=NEW_DEFAULTS[id]}
+ if(values.colBody===undefined){
+  // 글자색 설정이 없던 예전 저장본: 당시 화면과 같은 색으로 채워 모양이 바뀌지 않게 함
+  const legacy=textColorsOf(COLOR_THEMES[values.colorTheme],values.hudTextColor);
+  for(const id of TEXT_COLOR_IDS)$(id).value=legacy[id];
+  $('dialogueColor').value=legacy.colBody;
+ }
  resetRatioInputs();
  restoring=true;
  bgData=obj.bgData||'';stickers=obj.stickers||[];selected=-1;drawStickers();update();
@@ -1534,6 +1584,7 @@ $('export').onclick=async()=>{
    const f=doc.getElementById('frame');if(f){f.style.setProperty('backdrop-filter','none','important');f.style.setProperty('-webkit-backdrop-filter','none','important');}
    doc.querySelectorAll('#stickerLayer .selected').forEach(el=>el.classList.remove('selected'));
    doc.getElementById('hudTextLayer').style.display='none';
+   {const cv=doc.getElementById('canvas');if(cv)cv.style.setProperty('--text-fx',textFxValue(geometry.scale))}
    drawLineHighlights(doc)
   }});
  const ctx=c.getContext('2d');ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(railImage,0,0,c.width,c.height);ctx.restore();
@@ -1568,96 +1619,65 @@ function paintThemeSwatches(){
 }
 function applyColorTheme(){
  const t=COLOR_THEMES[$('colorTheme').value];
- if(t){for(const id of ['accent','highlight','dialogueColor','chatNameColor','pairDecoColor','hudTextColor','bgColor','panelColor'])$(id).value=t[id];}
+ if(t){for(const id of ['accent','highlight','dialogueColor','chatNameColor','pairDecoColor','hudTextColor','bgColor','panelColor'])$(id).value=t[id];const tc=textColorsOf(t);for(const id of TEXT_COLOR_IDS)$(id).value=tc[id];}
  paintThemeSwatches();update();scheduleDraft();
 }
 $('colorTheme').addEventListener('change',applyColorTheme);
 paintThemeSwatches();
-for(const id of ['accent','highlight','dialogueColor','chatNameColor','pairDecoColor','hudTextColor','bgColor','panelColor']){
+for(const id of ['accent','highlight','pairDecoColor','hudTextColor','bgColor','panelColor']){
  $(id).addEventListener('input',()=>{$('colorTheme').value='custom';paintThemeSwatches();});
+}
+
+// ── 글자색 · 글자 효과 도구 ──
+function textColorsOf(theme,hudFallback){
+  const t=theme||{},title=t.titleText||'#FFFAED',body=t.bodyText||'#f2ecdf',muted=t.mutedText||'#d5cbb8';
+  return {colTitle:title,colBody:body,colStrong:title,colMuted:muted,colLabel:t.hudTextColor||hudFallback||'#E0CDA4',colSystem:muted,colChat:body};
+}
+function textFxValue(blurMul=1){
+  const mode=$('fxMode').value;if(mode==='none')return 'none';
+  const size=+$('fxSize').value*(($('canvas').clientWidth/900)||1),c=$('fxColor').value,f=n=>n.toFixed(2)+'px';
+  if(size<=0)return 'none';
+  if(mode==='shadow')return f(size*.5)+' '+f(size*.8)+' '+f(size*1.4*blurMul)+' '+c;
+  if(mode==='glow')return '0 0 '+f(size*blurMul)+' '+c+',0 0 '+f(size*2.4*blurMul)+' '+c;
+  const r=Math.max(.35,size*.45);
+  return [[1,0],[-1,0],[0,1],[0,-1],[.71,.71],[-.71,.71],[.71,-.71],[-.71,-.71]].map(([x,y])=>f(x*r)+' '+f(y*r)+' 0 '+c).join(',');
+}
+const lumOf=hex=>{const n=parseInt(hex.slice(1),16);const [r,g,b]=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+const contrastOf=(a,b)=>{const x=lumOf(a),y=lumOf(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const mixHex=(top,bottom,t)=>{const A=parseInt(top.slice(1),16),B=parseInt(bottom.slice(1),16);return '#'+[16,8,0].map(s=>Math.round((A>>s&255)*t+(B>>s&255)*(1-t)).toString(16).padStart(2,'0')).join('')};
+function paintContrast(){
+  const host=$('contrastInfo');if(!host)return;
+  const bg=mixHex($('panelColor').value,$('bgColor').value,(+$('panelAlpha').value||0)/100);
+  host.replaceChildren(...[['제목','colTitle'],['본문','colBody'],['채팅','colChat'],['보조','colMuted'],['상단','colLabel']].map(([name,id])=>{
+    const r=contrastOf($(id).value,bg),el=document.createElement('span');
+    el.className='ct '+(r>=7?'good':r>=4.5?'ok':'low');el.textContent=name+' '+r.toFixed(1);return el;
+  }));
+}
+function setTextColors(map,note){
+  for(const [id,val] of Object.entries(map))$(id).value=val;
+  $('colFeedback').textContent=note||'';
+  update();
+}
+$('colApplyAll').onclick=()=>{
+  const v=$('colAll').value,map={};
+  for(const id of [...TEXT_COLOR_IDS,'dialogueColor'])map[id]=v;
+  setTextColors(map,'모든 글자색을 한 색으로 맞췄어요. ↶ 되돌리기로 취소할 수 있어요.');
+};
+$('colResetTheme').onclick=()=>{
+  const key=$('colorTheme').value,t=COLOR_THEMES[key]||COLOR_THEMES.yeongrong,map=textColorsOf(t);
+  map.dialogueColor=t.dialogueColor||map.colBody;map.chatNameColor=t.chatNameColor||$('chatNameColor').value;
+  setTextColors(map,key==='custom'?'직접 설정 상태라 기본(영롱) 글자색으로 되돌렸어요.':'현재 프리셋의 글자색으로 되돌렸어요.');
+};
+if(window.EyeDropper){
+  document.querySelectorAll('.col-pick').forEach(box=>{
+    const input=box.querySelector('input[type=color]');if(!input)return;
+    const b=document.createElement('button');b.type='button';b.className='btn eyedrop';b.textContent='⌖';
+    b.title='화면에서 색 따오기';b.setAttribute('aria-label','화면에서 색 따오기');
+    b.onclick=async()=>{try{const r=await new EyeDropper().open();input.value=r.sRGBHex;input.dispatchEvent(new Event('input',{bubbles:true}))}catch(e){}};
+    box.append(b);
+  });
 }
 
 update();
 
-</script>
-<script>
-(() => {
-  const back = document.getElementById('undoEdit');
-  if (!back || document.getElementById('redoEdit')) return;
-
-  const forward = document.createElement('button');
-  forward.id = 'redoEdit';
-  forward.type = 'button';
-  forward.className = back.className;
-  forward.textContent = '앞으로 →';
-  forward.title = '취소한 편집 다시 적용';
-  back.textContent = '← 뒤로';
-  back.title = '직전 편집 취소';
-  back.after(forward);
-
-  const future = [];
-
-  function syncButtons() {
-    back.disabled = editHistory.length === 0;
-    forward.disabled = future.length === 0;
-  }
-
-  // 실제 편집 내용이 달라졌을 때만 앞으로 기록을 비운다.
-  const originalRecord = recordEdit;
-  recordEdit = function () {
-    const before = lastEdit;
-    originalRecord();
-    if (future.length && before && !sameEdit(before, lastEdit)) {
-      future.length = 0;
-    }
-    syncButtons();
-  };
-
-  const originalReset = resetEditHistory;
-  resetEditHistory = function () {
-    future.length = 0;
-    originalReset();
-    syncButtons();
-  };
-
-  function move(from, to, message) {
-    closeGroup();
-    if (!from.length) return;
-
-    to.push(currentEdit());
-    if (to.length > 40) to.shift();
-
-    const target = from.pop();
-    lastEdit = target;
-    restore(target);
-    syncButtons();
-    status(message);
-  }
-
-  back.onclick = () =>
-    move(editHistory, future, '직전 편집을 취소했어요.');
-
-  forward.onclick = () =>
-    move(future, editHistory, '취소한 편집을 다시 적용했어요.');
-
-  syncButtons();
-
-  const upload = document.getElementById('bgUpload');
-  let remove = upload.nextElementSibling;
-  if (!remove?.matches('button') || remove.textContent.trim() !== '배경 제거') {
-    remove = document.createElement('button');
-    remove.type = 'button';
-    remove.className = 'btn';
-    remove.textContent = '배경 제거';
-    upload.after(remove);
-  }
-
-  remove.onclick = () => {
-    if (!bgData) return;
-    closeGroup();
-    bgData = '';
-    upload.value = '';
-    update();
-  };
-})();
 </script></body></html>
